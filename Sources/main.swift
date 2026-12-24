@@ -80,28 +80,32 @@ if CommandLine.arguments.contains("--diagnostic") {
 }
 
 let app = NSApplication.shared
-// --snapshot <dossier> : enregistre l'interface en PNG, pour vérifier le rendu.
+// --snapshot <dossier> : images du README, avec les réglages par défaut (rien n'est enregistré).
 if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), CommandLine.arguments.count > i + 1 {
-    let original = Store.shared.config
-    func save(_ view: some View, _ size: NSSize, _ name: String) {
-        let w = NSWindow(contentRect: .init(origin: .init(x: -5000, y: -5000), size: size), styleMask: [.titled], backing: .buffered, defer: false)
-        let host = NSHostingView(rootView: view)
-        w.contentView = host; w.orderFrontRegardless()
+    let folder = CommandLine.arguments[i + 1]
+    app.setActivationPolicy(.accessory)
+    app.appearance = NSAppearance(named: .darkAqua)
+    let store = Store.shared
+    store.persists = false
+    store.config = Config()
+    store.accessibility = true
+    func save(_ view: some View, _ size: NSSize, _ name: String, window: Bool) {
+        let w = NSWindow(contentRect: .init(origin: .init(x: -5000, y: -5000), size: size),
+                         styleMask: window ? [.titled, .closable, .miniaturizable] : [.borderless], backing: .buffered, defer: false)
+        w.title = "BetterTrackPad"
+        if !window { w.isOpaque = false; w.backgroundColor = .clear }
+        w.contentView = NSHostingView(rootView: view)
+        w.orderFrontRegardless()
         RunLoop.main.run(until: Date().addingTimeInterval(1))
-        let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds)!
-        host.cacheDisplay(in: host.bounds, to: rep)
-        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: CommandLine.arguments[i + 1] + "/" + name))
+        let target = window ? w.contentView!.superview! : w.contentView!   // avec la barre de titre
+        let rep = target.bitmapImageRepForCachingDisplay(in: target.bounds)!
+        target.cacheDisplay(in: target.bounds, to: rep)
+        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: folder + "/" + name))
         w.orderOut(nil)
     }
-    save(SettingsView(), .init(width: 520, height: 740), "settings.png")
-    Store.shared.config.edgeWidth = 3
-    save(TrackpadMap(store: .shared, zone: .constant(.edge(.right))), .init(width: 472, height: 288), "edge3.png")
-    Store.shared.config.edgeWidth = 14
-    save(TrackpadMap(store: .shared, zone: .constant(.edge(.right))), .init(width: 472, height: 288), "edge14.png")
-    save(Form { ButtonEditor(action: .constant(ButtonAction(kind: .url, value: "youtube.com"))) }.formStyle(.grouped), .init(width: 520, height: 200), "button.png")
+    save(SettingsView().background(Color(nsColor: .windowBackgroundColor)), .init(width: 520, height: 740), "reglages.png", window: true)
     let m = HUDModel(); m.level = 0.6
-    save(HUDView(model: m), .init(width: 440, height: 80), "hud.png")
-    Store.shared.config = original
+    save(HUDView(model: m), .init(width: 440, height: 80), "indicateur.png", window: false)
     exit(0)
 }
 let delegate = AppDelegate()

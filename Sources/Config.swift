@@ -104,7 +104,7 @@ struct Config: Codable, Equatable {
 
 final class Store: ObservableObject {
     static let shared = Store()
-    @Published var config: Config { didSet { if config != oldValue { save() } } }
+    @Published var config: Config { didSet { if config != oldValue, persists { save() } } }
     /// Doigts normalisés (0…1), publiés seulement quand la fenêtre de réglages est visible.
     @Published var liveFingers: [CGPoint] = []
     /// Taille physique du trackpad en mm, pour dessiner les zones à l'échelle.
@@ -112,6 +112,7 @@ final class Store: ObservableObject {
     @Published var activeEdge: Edge?
     @Published var accessibility = AXIsProcessTrusted()
     var settingsVisible = false
+    var persists = true
 
     private init() {
         config = UserDefaults.standard.data(forKey: "config")
