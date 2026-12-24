@@ -41,3 +41,7 @@ Autorise ensuite BetterTrackPad dans **Réglages Système → Confidentialité e
 - `Sources/System.swift` : volume, luminosité, touches et boutons
 - `Sources/SettingsView.swift`, `Sources/HUD.swift` : interface
 - `Tests/main.swift` : tests du moteur de gestes
+
+## Licence
+
+[MIT](LICENSE)
