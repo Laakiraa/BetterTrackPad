@@ -1,129 +1,129 @@
 # BetterTrackPad
 
-**Français** · [English](README.en.md)
+**English** · [Français](README.fr.md)
 
-Contrôle le son, la luminosité et la vidéo de ton Mac en glissant un doigt sur les bords du trackpad. Les coins servent de boutons personnalisés.
+Control your Mac's volume, brightness and video by sliding a finger along the edges of the trackpad. The corners work as custom buttons.
 
-**[Télécharger BetterTrackPad.dmg](https://github.com/Laakiraa/BetterTrackPad/releases/latest/download/BetterTrackPad.dmg)** · macOS 14 ou plus récent · Intel et Apple Silicon · gratuit, licence MIT
-
-<p align="center">
-  <img src="docs/reglages.png" width="420" alt="Fenêtre de réglages : le trackpad dessiné avec ses bords et ses coins, puis les options">
-</p>
-
-Un indicateur discret s'affiche en bas de l'écran pendant le geste :
+**[Download BetterTrackPad.dmg](https://github.com/Laakiraa/BetterTrackPad/releases/latest/download/BetterTrackPad.dmg)** · macOS 14 or later · Intel and Apple Silicon · free, MIT license
 
 <p align="center">
-  <img src="docs/indicateur.png" width="330" alt="Indicateur de volume à 60">
+  <img src="docs/settings.png" width="420" alt="Settings window: a drawing of the trackpad with its edges and corners, followed by the options">
 </p>
 
-## Sommaire
+A small indicator appears at the bottom of the screen during a gesture:
 
-- [Gestes par défaut](#gestes-par-défaut)
+<p align="center">
+  <img src="docs/indicateur.png" width="330" alt="Volume indicator at 60">
+</p>
+
+## Contents
+
+- [Default gestures](#default-gestures)
 - [Installation](#installation)
-- [Personnaliser](#personnaliser)
-- [Autorisation et vie privée](#autorisation-et-vie-privée)
-- [Problèmes courants](#problèmes-courants)
-- [Limites](#limites)
-- [Mettre à jour ou désinstaller](#mettre-à-jour-ou-désinstaller)
-- [Développement](#développement)
+- [Customization](#customization)
+- [Permission and privacy](#permission-and-privacy)
+- [Troubleshooting](#troubleshooting)
+- [Limitations](#limitations)
+- [Updating and uninstalling](#updating-and-uninstalling)
+- [Development](#development)
 
-## Gestes par défaut
+## Default gestures
 
-| Geste | Action |
+| Gesture | Action |
 |---|---|
-| Glisser sur le bord droit | Volume |
-| Glisser sur le bord gauche | Luminosité |
-| Glisser sur le bord haut | Avancer / reculer la vidéo |
-| Toucher deux fois le coin haut droit | Lecture / pause |
-| Toucher deux fois le coin haut gauche | Couper le son |
+| Slide along the right edge | Volume |
+| Slide along the left edge | Brightness |
+| Slide along the top edge | Skip forward / back in the video |
+| Double-tap the top right corner | Play / pause |
+| Double-tap the top left corner | Mute |
 
-Le bord bas et les deux coins du bas sont libres.
+The bottom edge and both bottom corners are free.
 
-Le geste se fait avec **un seul doigt**, posé d'abord sur le bord. Une fois le geste commencé, le doigt peut s'écarter du bord. Le curseur reste en place pendant ce temps.
+Use **one finger**, and start on the edge. Once the gesture has begun, your finger can drift away from the edge. The pointer stays in place in the meantime.
 
 ## Installation
 
-1. Télécharge [BetterTrackPad.dmg](https://github.com/Laakiraa/BetterTrackPad/releases/latest/download/BetterTrackPad.dmg), ouvre-le et fais glisser l'app dans Applications.
-2. Ouvre l'app. macOS la bloque au premier lancement, car elle n'est pas notariée par Apple : va dans **Réglages Système → Confidentialité et sécurité**, puis clique **Ouvrir quand même**.
-3. Dans la fenêtre de réglages, clique **Autoriser…** et active BetterTrackPad dans **Accessibilité**.
+1. Download [BetterTrackPad.dmg](https://github.com/Laakiraa/BetterTrackPad/releases/latest/download/BetterTrackPad.dmg), open it and drag the app to Applications.
+2. Open the app. macOS blocks it the first time because it is not notarized by Apple: go to **System Settings → Privacy & Security** and click **Open Anyway**.
+3. In the settings window, click **Allow…** and turn on BetterTrackPad under **Accessibility**.
 
-L'app vit dans la barre de menus, sans icône dans le Dock. Pour rouvrir les réglages, clique son icône puis **Réglages…**, ou relance l'app.
+The app lives in the menu bar and has no Dock icon. To reopen the settings, click its icon and choose **Settings…**, or launch the app again.
 
-## Personnaliser
+## Customization
 
-Clique une zone du trackpad dessiné pour choisir son action. Tes doigts s'y affichent en direct.
+Click a zone on the trackpad drawing to choose its action. Your fingers are shown on it live.
 
-**Bords :** volume, luminosité, avancer / reculer la vidéo, ou aucune action.
+**Edges:** volume, brightness, skip forward / back in the video, or no action.
 
-**Coins :**
+**Corners:**
 
-| Action | Détail |
+| Action | Details |
 |---|---|
-| Média | Lecture / pause, piste suivante, piste précédente, couper le son |
-| Système | Verrouiller l'écran, capture d'écran |
-| Ouvrir une app ou un lien | Par exemple `youtube.com` |
-| Raccourci clavier | Enregistré en appuyant sur les touches |
-| Raccourci Apple | Par son nom exact dans l'app Raccourcis |
-| Commande Terminal | Exécutée avec `zsh`, par exemple `open ~/Downloads` |
+| Media | Play / pause, next track, previous track, mute |
+| System | Lock screen, screenshot |
+| Open an app or a link | For example `youtube.com` |
+| Keyboard shortcut | Recorded by pressing the keys |
+| Apple shortcut | By its exact name in the Shortcuts app |
+| Terminal command | Run with `zsh`, for example `open ~/Downloads` |
 
-**Options :**
+**Options:**
 
-| Réglage | Effet |
+| Setting | Effect |
 |---|---|
-| Gestes activés | Active ou coupe tous les gestes |
-| Sensibilité | Distance à parcourir pour un même changement |
-| Largeur des bords | De 3 à 14 mm, affichée à l'échelle sur le dessin |
-| Touche à maintenir | Les gestes ne marchent que si fn, ⌃, ⌥ ou ⌘ est enfoncée |
-| Ignorer pendant la frappe | Évite les gestes involontaires de la paume (sans effet avec une touche à maintenir) |
-| Afficher l'indicateur à l'écran | Montre ou cache la barre de niveau |
-| Ouvrir au démarrage du Mac | Lance l'app à l'ouverture de session |
+| Gestures on | Turns all gestures on or off |
+| Sensitivity | How far you slide for the same change |
+| Edge width | From 3 to 14 mm, drawn to scale |
+| Key to hold | Gestures only work while fn, ⌃, ⌥ or ⌘ is held |
+| Ignore while typing | Prevents accidental palm gestures (has no effect when a key to hold is set) |
+| Show on-screen indicator | Shows or hides the level bar |
+| Open at login | Starts the app when you log in |
 
-**Langue :** l'app est en français ou en anglais, selon la langue du Mac. Pour en choisir une autre seulement pour l'app, va dans **Réglages Système → Général → Langue et région → Applications**.
+**Language:** the app is in English or French, following your Mac's language. To choose another one just for the app, go to **System Settings → General → Language & Region → Applications**.
 
-## Autorisation et vie privée
+## Permission and privacy
 
-L'autorisation Accessibilité est facultative :
+The Accessibility permission is optional:
 
-| Sans autorisation | Avec autorisation |
+| Without the permission | With the permission |
 |---|---|
-| Volume, luminosité, couper le son, ouvrir une app ou un lien, capture d'écran, raccourcis Apple, commandes Terminal | Tout le reste : vidéo, lecture / pause, pistes, verrouillage, raccourcis clavier, et blocage des clics parasites pendant un geste |
+| Volume, brightness, mute, opening an app or a link, screenshots, Apple shortcuts, Terminal commands | Everything else: video, play / pause, tracks, screen lock, keyboard shortcuts, and blocking stray clicks during a gesture |
 
-BetterTrackPad ne collecte rien et ne se connecte pas à Internet. Les positions des doigts sont traitées sur le moment et ne sont jamais enregistrées. Seuls tes réglages sont gardés, sur ton Mac.
+BetterTrackPad collects nothing and does not connect to the internet. Finger positions are processed on the fly and never recorded. Only your settings are saved, on your Mac.
 
-## Problèmes courants
+## Troubleshooting
 
-**L'app n'apparaît pas dans Accessibilité.** Vérifie qu'elle est dans Applications, puis ajoute-la avec le bouton **+** de la liste.
+**The app is missing from the Accessibility list.** Check that it is in Applications, then add it with the **+** button under the list.
 
-**L'autorisation est activée, mais la vidéo ne répond pas.** Désactive puis réactive BetterTrackPad dans la liste. C'est souvent nécessaire après une mise à jour.
+**The permission is on, but video control does nothing.** Turn BetterTrackPad off and on again in the list. This is often needed after an update.
 
-**Avancer / reculer ne marche pas dans un lecteur.** L'app envoie les flèches ← → à l'app au premier plan. Clique d'abord dans la vidéo, et vérifie que le lecteur accepte ces touches.
+**Skipping does not work in a player.** The app sends the ← → arrow keys to the frontmost app. Click inside the video first, and check that the player supports those keys.
 
-**Des gestes partent tout seuls.** Réduis la largeur des bords ou choisis une touche à maintenir.
+**Gestures trigger by accident.** Reduce the edge width or set a key to hold.
 
-**« Non réglable sur cet appareil ».** Certaines sorties audio, comme le HDMI, ne laissent pas macOS régler leur volume.
+**"Not adjustable on this device".** Some audio outputs, such as HDMI, do not let macOS set their volume.
 
-**Toucher un coin ne clique plus.** C'est voulu : si « toucher pour cliquer » est actif, un coin qui a une action ne fait plus de clic. Choisis **Aucune** pour le libérer.
+**Tapping a corner no longer clicks.** This is intended: with "Tap to click" on, a corner that has an action no longer clicks. Choose **None** to free it.
 
-## Limites
+## Limitations
 
-- La luminosité ne règle que l'écran intégré, pas un moniteur externe.
-- L'app a été testée sur un MacBook Pro Intel sous macOS 26. Elle est compilée pour Apple Silicon, mais n'y a pas encore été testée.
-- Le Magic Trackpad devrait fonctionner, mais n'a pas été testé. La Magic Mouse est ignorée.
-- L'app utilise des frameworks privés d'Apple (`MultitouchSupport` et `DisplayServices`) : une mise à jour de macOS peut la casser, et elle ne peut pas être distribuée sur l'App Store.
+- Brightness only works on the built-in display, not on external monitors.
+- The app was tested on an Intel MacBook Pro running macOS 26. It is built for Apple Silicon too, but has not been tested there yet.
+- Magic Trackpad should work, but has not been tested. Magic Mouse is ignored.
+- The app uses private Apple frameworks (`MultitouchSupport` and `DisplayServices`): a macOS update may break it, and it cannot be distributed on the App Store.
 
-## Mettre à jour ou désinstaller
+## Updating and uninstalling
 
-**Mettre à jour :** quitte l'app, puis remplace-la dans Applications par celle du nouveau .dmg. Tes réglages sont conservés, mais macOS peut redemander l'autorisation Accessibilité.
+**Updating:** quit the app, then replace it in Applications with the one from the new .dmg. Your settings are kept, but macOS may ask for the Accessibility permission again.
 
-**Désinstaller :** désactive « Ouvrir au démarrage du Mac », quitte l'app, mets-la à la corbeille, puis retire-la de la liste Accessibilité. Pour effacer aussi les réglages :
+**Uninstalling:** turn off "Open at login", quit the app, move it to the Trash, then remove it from the Accessibility list. To erase your settings too:
 
 ```bash
 defaults delete local.bettertrackpad.app
 ```
 
-## Développement
+## Development
 
-Il faut Xcode ou les Command Line Tools. Le projet n'a aucune dépendance.
+You need Xcode or the Command Line Tools. The project has no dependencies.
 
 ```bash
 git clone https://github.com/Laakiraa/BetterTrackPad.git
@@ -131,28 +131,28 @@ cd BetterTrackPad
 ./build.sh --install
 ```
 
-| Commande | Résultat |
+| Command | Result |
 |---|---|
-| `./build.sh` | Compile l'app dans `build/` et lance les tests |
-| `./build.sh --install` | Compile, teste et installe dans `/Applications` |
-| `./build.sh --dmg` | Crée `build/BetterTrackPad.dmg`, pour Intel et Apple Silicon |
+| `./build.sh` | Builds the app in `build/` and runs the tests |
+| `./build.sh --install` | Builds, tests and installs to `/Applications` |
+| `./build.sh --dmg` | Creates `build/BetterTrackPad.dmg` for Intel and Apple Silicon |
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `Sources/GestureEngine.swift` | Reconnaissance des gestes, sans dépendance système |
-| `Sources/Controller.swift` | Lecture du trackpad et lien avec les actions |
-| `Sources/System.swift` | Volume, luminosité, touches et boutons |
-| `Sources/Config.swift` | Réglages et leur sauvegarde |
+| `Sources/GestureEngine.swift` | Gesture recognition, with no system dependency |
+| `Sources/Controller.swift` | Reads the trackpad and connects gestures to actions |
+| `Sources/System.swift` | Volume, brightness, keys and buttons |
+| `Sources/Config.swift` | Settings and how they are saved |
 | `Sources/SettingsView.swift`, `Sources/HUD.swift` | Interface |
-| `Sources/Language.swift` | Choix du français ou de l'anglais pour chaque texte |
-| `Tests/main.swift` | Tests du moteur de gestes avec des doigts simulés |
+| `Sources/Language.swift` | Picks French or English for each text |
+| `Tests/main.swift` | Gesture engine tests using simulated fingers |
 
-L'exécutable accepte aussi `--diagnostic`, qui vérifie le trackpad, le son et la luminosité (ils varient un court instant), et `--snapshot <dossier>`, qui régénère les images de ce README (ajoute `-AppleLanguages "(fr)"` ou `"(en)"` pour choisir la langue).
+The executable also accepts `--diagnostic`, which checks the trackpad, volume and brightness (the levels change briefly), and `--snapshot <folder>`, which regenerates the images on this page (add `-AppleLanguages "(en)"` or `"(fr)"` to pick the language).
 
-La signature est locale (ad hoc). Avec `./build.sh --install`, elle repose sur le seul identifiant de l'app, pour que l'autorisation Accessibilité survive aux recompilations. Le .dmg utilise une signature plus stricte.
+The app is signed locally (ad hoc). With `./build.sh --install`, the signature relies only on the app's identifier, so that the Accessibility permission survives rebuilds. The .dmg uses a stricter signature.
 
-Un bug ou une idée ? Ouvre une [issue](https://github.com/Laakiraa/BetterTrackPad/issues), en précisant ton modèle de Mac et ta version de macOS.
+Found a bug or have an idea? Open an [issue](https://github.com/Laakiraa/BetterTrackPad/issues) with your Mac model and macOS version.
 
-## Licence
+## License
 
 [MIT](LICENSE)
