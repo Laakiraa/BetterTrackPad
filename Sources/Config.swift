@@ -6,8 +6,8 @@ enum SliderAction: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .none: "Aucune"; case .volume: "Volume"
-        case .brightness: "Luminosité"; case .seek: "Avancer / reculer la vidéo"
+        case .none: L("Aucune", "None"); case .volume: "Volume"
+        case .brightness: L("Luminosité", "Brightness"); case .seek: L("Avancer / reculer la vidéo", "Skip forward / back in video")
         }
     }
     var symbol: String {
@@ -23,12 +23,12 @@ enum ButtonKind: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .none: "Aucune"; case .playPause: "Lecture / pause"
-        case .next: "Piste suivante"; case .previous: "Piste précédente"
-        case .mute: "Couper le son"; case .lock: "Verrouiller l'écran"
-        case .screenshot: "Capture d'écran"; case .app: "Ouvrir une app…"
-        case .url: "Ouvrir un lien…"; case .keys: "Raccourci clavier…"
-        case .shortcut: "Raccourci Apple (Shortcuts)…"; case .shell: "Commande Terminal…"
+        case .none: L("Aucune", "None"); case .playPause: L("Lecture / pause", "Play / pause")
+        case .next: L("Piste suivante", "Next track"); case .previous: L("Piste précédente", "Previous track")
+        case .mute: L("Couper le son", "Mute"); case .lock: L("Verrouiller l'écran", "Lock screen")
+        case .screenshot: L("Capture d'écran", "Screenshot"); case .app: L("Ouvrir une app…", "Open an app…")
+        case .url: L("Ouvrir un lien…", "Open a link…"); case .keys: L("Raccourci clavier…", "Keyboard shortcut…")
+        case .shortcut: L("Raccourci Apple (Shortcuts)…", "Apple shortcut (Shortcuts)…"); case .shell: L("Commande Terminal…", "Terminal command…")
         }
     }
     var symbol: String {
@@ -57,8 +57,8 @@ enum RequiredKey: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .none: "Aucune"; case .control: "⌃ Contrôle"; case .option: "⌥ Option"
-        case .command: "⌘ Commande"; case .function: "fn"
+        case .none: L("Aucune", "None"); case .control: L("⌃ Contrôle", "⌃ Control"); case .option: "⌥ Option"
+        case .command: L("⌘ Commande", "⌘ Command"); case .function: "fn"
         }
     }
     /// État physique du clavier. NSEvent.modifierFlags ne convient pas : les touches que BetterTrackPad

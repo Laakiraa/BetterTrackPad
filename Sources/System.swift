@@ -143,7 +143,7 @@ enum Buttons {
         case .mute:
             guard let m = Volume.muted else { ok = false; break }
             Volume.muted = !m
-            text = m ? "Son activé" : "Son coupé"
+            text = m ? L("Son activé", "Sound on") : L("Son coupé", "Muted")
             symbol = m ? "speaker.wave.2.fill" : "speaker.slash.fill"
         case .lock: Keys.press(12, [.control, .command]) // ⌃⌘Q
         case .screenshot: open(URL(fileURLWithPath: "/System/Applications/Utilities/Screenshot.app"))
@@ -161,9 +161,9 @@ enum Buttons {
             if ok { launch("/usr/bin/shortcuts", ["run", a.value]); text = a.value }
         case .shell:
             ok = !a.value.isEmpty
-            if ok { launch("/bin/zsh", ["-lc", a.value]); text = "Commande lancée" }
+            if ok { launch("/bin/zsh", ["-lc", a.value]); text = L("Commande lancée", "Command started") }
         }
-        HUD.shared.show(symbol: ok ? symbol : "exclamationmark.triangle.fill", text: ok ? text : "Action indisponible ou non configurée")
+        HUD.shared.show(symbol: ok ? symbol : "exclamationmark.triangle.fill", text: ok ? text : L("Action indisponible ou non configurée", "Action unavailable or not set up"))
     }
 
     static func appName(_ path: String) -> String {
@@ -178,7 +178,7 @@ enum Buttons {
         p.standardOutput = FileHandle.nullDevice; p.standardError = FileHandle.nullDevice
         p.terminationHandler = { p in
             if p.terminationStatus != 0 {
-                DispatchQueue.main.async { HUD.shared.show(symbol: "exclamationmark.triangle.fill", text: "Échec (code \(p.terminationStatus))") }
+                DispatchQueue.main.async { HUD.shared.show(symbol: "exclamationmark.triangle.fill", text: L("Échec (code \(p.terminationStatus))", "Failed (code \(p.terminationStatus))")) }
             }
         }
         do { try p.run() } catch { NSLog("BetterTrackPad: %@", "\(error)") }

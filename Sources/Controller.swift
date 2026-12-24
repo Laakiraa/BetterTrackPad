@@ -109,7 +109,7 @@ final class Controller {
         case .none: break
         case .volume, .brightness:
             guard let old = level else {
-                return HUD.shared.show(symbol: action.symbol, text: "Non réglable sur cet appareil")
+                return HUD.shared.show(symbol: action.symbol, text: L("Non réglable sur cet appareil", "Not adjustable on this device"))
             }
             let v = min(1, max(0, old + mm / length * 1.25))
             level = v
@@ -128,7 +128,7 @@ final class Controller {
                 let forward = seekRemainder > 0
                 Keys.press(forward ? 124 : 123)
                 seekRemainder -= forward ? 1 : -1
-                HUD.shared.show(symbol: forward ? "forward.fill" : "backward.fill", text: forward ? "Avancer" : "Reculer")
+                HUD.shared.show(symbol: forward ? "forward.fill" : "backward.fill", text: forward ? L("Avancer", "Forward") : L("Reculer", "Back"))
             }
         }
     }

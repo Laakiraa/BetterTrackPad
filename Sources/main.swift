@@ -10,10 +10,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         item.button?.image = NSImage(systemSymbolName: "rectangle.and.hand.point.up.left.fill", accessibilityDescription: "BetterTrackPad")
         let menu = NSMenu()
         menu.delegate = self
-        menu.addItem(withTitle: "Gestes activés", action: #selector(toggle), keyEquivalent: "").target = self
-        menu.addItem(withTitle: "Réglages…", action: #selector(openSettings), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: L("Gestes activés", "Gestures on"), action: #selector(toggle), keyEquivalent: "").target = self
+        menu.addItem(withTitle: L("Réglages…", "Settings…"), action: #selector(openSettings), keyEquivalent: ",").target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quitter BetterTrackPad", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        menu.addItem(withTitle: L("Quitter BetterTrackPad", "Quit BetterTrackPad"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
         item.menu = menu
         installEditMenu()
         Controller.shared.start()
@@ -44,11 +44,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
 
     /// Sans menu Édition, ⌘C / ⌘V ne marcheraient pas dans les champs de texte.
     private func installEditMenu() {
-        let main = NSMenu(), app = NSMenuItem(), edit = NSMenuItem(), m = NSMenu(title: "Édition")
+        let main = NSMenu(), app = NSMenuItem(), edit = NSMenuItem(), m = NSMenu(title: L("Édition", "Edit"))
         app.submenu = NSMenu()
-        app.submenu?.addItem(withTitle: "Fermer", action: #selector(NSWindow.performClose), keyEquivalent: "w")
-        for (t, s, k) in [("Couper", #selector(NSText.cut), "x"), ("Copier", #selector(NSText.copy(_:)), "c"),
-                          ("Coller", #selector(NSText.paste), "v"), ("Tout sélectionner", #selector(NSText.selectAll), "a")] {
+        app.submenu?.addItem(withTitle: L("Fermer", "Close"), action: #selector(NSWindow.performClose), keyEquivalent: "w")
+        for (t, s, k) in [(L("Couper", "Cut"), #selector(NSText.cut), "x"), (L("Copier", "Copy"), #selector(NSText.copy(_:)), "c"),
+                          (L("Coller", "Paste"), #selector(NSText.paste), "v"), (L("Tout sélectionner", "Select All"), #selector(NSText.selectAll), "a")] {
             m.addItem(withTitle: t, action: s, keyEquivalent: k)
         }
         edit.submenu = m
@@ -60,27 +60,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
 if CommandLine.arguments.contains("--diagnostic") {
     Controller.shared.start()
     print("trackpads:", Controller.shared.trackpadCount)
-    print("volume:", Volume.level as Any, "muet:", Volume.muted as Any)
-    print("luminosité:", Brightness.level as Any)
-    print("accessibilité:", AXIsProcessTrusted())
+    print("volume:", Volume.level as Any, L("muet:", "muted:"), Volume.muted as Any)
+    print(L("luminosité:", "brightness:"), Brightness.level as Any)
+    print(L("accessibilité:", "accessibility:"), AXIsProcessTrusted())
     // Aller-retour réel : petite variation puis restauration.
     func check(_ name: String, _ get: () -> Double?, _ set: (Double?) -> Void) {
-        guard let old = get() else { return print(name, "non réglable") }
+        guard let old = get() else { return print(name, L("non réglable", "not adjustable")) }
         let target = old > 0.5 ? old - 0.1 : old + 0.1
         set(target); usleep(300_000)
         let seen = get() ?? -1
         set(old); usleep(300_000)
-        print(name, abs(seen - target) < 0.04 ? "OK" : "ÉCHEC", "visé", target, "lu", seen, "restauré", get() ?? -1)
+        print(name, abs(seen - target) < 0.04 ? "OK" : L("ÉCHEC", "FAILED"), L("visé", "target"), target, L("lu", "read"), seen, L("restauré", "restored"), get() ?? -1)
     }
     let wasMuted = Volume.muted
     check("volume", { Volume.level }, { Volume.level = $0 })
     if wasMuted == true, Volume.muted == false { Volume.muted = true }
-    check("luminosité", { Brightness.level }, { Brightness.level = $0 })
+    check(L("luminosité", "brightness"), { Brightness.level }, { Brightness.level = $0 })
     exit(0)
 }
 
 let app = NSApplication.shared
 // --snapshot <dossier> : images du README, avec les réglages par défaut (rien n'est enregistré).
+// Pour choisir la langue : ajouter -AppleLanguages "(en)" ou "(fr)".
 if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), CommandLine.arguments.count > i + 1 {
     let folder = CommandLine.arguments[i + 1]
     app.setActivationPolicy(.accessory)
@@ -103,7 +104,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), CommandLine.argum
         try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: folder + "/" + name))
         w.orderOut(nil)
     }
-    save(SettingsView().background(Color(nsColor: .windowBackgroundColor)), .init(width: 520, height: 740), "reglages.png", window: true)
+    save(SettingsView().background(Color(nsColor: .windowBackgroundColor)), .init(width: 520, height: 740), L("reglages.png", "settings.png"), window: true)
     let m = HUDModel(); m.level = 0.6
     save(HUDView(model: m), .init(width: 440, height: 80), "indicateur.png", window: false)
     exit(0)

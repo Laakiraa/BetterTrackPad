@@ -78,6 +78,8 @@ Clique une zone du trackpad dessiné pour choisir son action. Tes doigts s'y aff
 | Afficher l'indicateur à l'écran | Montre ou cache la barre de niveau |
 | Ouvrir au démarrage du Mac | Lance l'app à l'ouverture de session |
 
+**Langue :** l'app est en français ou en anglais, selon la langue du Mac. Pour en choisir une autre seulement pour l'app, va dans **Réglages Système → Général → Langue et région → Applications**.
+
 ## Autorisation et vie privée
 
 L'autorisation Accessibilité est facultative :
@@ -108,7 +110,6 @@ BetterTrackPad ne collecte rien et ne se connecte pas à Internet. Les positions
 - L'app a été testée sur un MacBook Pro Intel sous macOS 26. Elle est compilée pour Apple Silicon, mais n'y a pas encore été testée.
 - Le Magic Trackpad devrait fonctionner, mais n'a pas été testé. La Magic Mouse est ignorée.
 - L'app utilise des frameworks privés d'Apple (`MultitouchSupport` et `DisplayServices`) : une mise à jour de macOS peut la casser, et elle ne peut pas être distribuée sur l'App Store.
-- L'interface est en français uniquement.
 
 ## Mettre à jour ou désinstaller
 
@@ -143,9 +144,10 @@ cd BetterTrackPad
 | `Sources/System.swift` | Volume, luminosité, touches et boutons |
 | `Sources/Config.swift` | Réglages et leur sauvegarde |
 | `Sources/SettingsView.swift`, `Sources/HUD.swift` | Interface |
+| `Sources/Language.swift` | Choix du français ou de l'anglais pour chaque texte |
 | `Tests/main.swift` | Tests du moteur de gestes avec des doigts simulés |
 
-L'exécutable accepte aussi `--diagnostic`, qui vérifie le trackpad, le son et la luminosité (ils varient un court instant), et `--snapshot <dossier>`, qui régénère les images de ce README.
+L'exécutable accepte aussi `--diagnostic`, qui vérifie le trackpad, le son et la luminosité (ils varient un court instant), et `--snapshot <dossier>`, qui régénère les images de ce README (ajoute `-AppleLanguages "(fr)"` ou `"(en)"` pour choisir la langue).
 
 La signature est locale (ad hoc). Avec `./build.sh --install`, elle repose sur le seul identifiant de l'app, pour que l'autorisation Accessibilité survive aux recompilations. Le .dmg utilise une signature plus stricte.
 

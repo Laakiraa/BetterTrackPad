@@ -5,7 +5,7 @@
 set -e
 cd "${0:A:h}"
 A=build/BetterTrackPad.app/Contents
-rm -rf build/BetterTrackPad.app; mkdir -p $A/MacOS $A/Resources build/tmp/BetterTrackPad.iconset
+rm -rf build/BetterTrackPad.app; mkdir -p $A/MacOS $A/Resources/{en,fr}.lproj build/tmp/BetterTrackPad.iconset
 T=$(uname -m)-apple-macos14.0
 
 swiftc -swift-version 5 -target $T Sources/GestureEngine.swift Tests/main.swift -o build/tmp/tests &
@@ -39,9 +39,10 @@ cat > $A/Info.plist <<P
 <key>CFBundleIdentifier</key><string>local.bettertrackpad.app</string>
 <key>CFBundleIconFile</key><string>BetterTrackPad</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.0</string>
-<key>CFBundleVersion</key><string>1</string>
-<key>CFBundleDevelopmentRegion</key><string>fr</string>
+<key>CFBundleShortVersionString</key><string>1.1</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string><string>fr</string></array>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
 </dict></plist>

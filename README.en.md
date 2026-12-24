@@ -6,10 +6,8 @@ Control your Mac's volume, brightness and video by sliding a finger along the ed
 
 **[Download BetterTrackPad.dmg](https://github.com/Laakiraa/BetterTrackPad/releases/latest/download/BetterTrackPad.dmg)** · macOS 14 or later · Intel and Apple Silicon · free, MIT license
 
-> The app's interface is in French only for now. This page gives the French labels next to their English meaning.
-
 <p align="center">
-  <img src="docs/reglages.png" width="420" alt="Settings window: a drawing of the trackpad with its edges and corners, followed by the options">
+  <img src="docs/settings.png" width="420" alt="Settings window: a drawing of the trackpad with its edges and corners, followed by the options">
 </p>
 
 A small indicator appears at the bottom of the screen during a gesture:
@@ -47,38 +45,40 @@ Use **one finger**, and start on the edge. Once the gesture has begun, your fing
 
 1. Download [BetterTrackPad.dmg](https://github.com/Laakiraa/BetterTrackPad/releases/latest/download/BetterTrackPad.dmg), open it and drag the app to Applications.
 2. Open the app. macOS blocks it the first time because it is not notarized by Apple: go to **System Settings → Privacy & Security** and click **Open Anyway**.
-3. In the settings window, click **Autoriser…** (Allow) and turn on BetterTrackPad under **Accessibility**.
+3. In the settings window, click **Allow…** and turn on BetterTrackPad under **Accessibility**.
 
-The app lives in the menu bar and has no Dock icon. To reopen the settings, click its icon and choose **Réglages…** (Settings), or launch the app again.
+The app lives in the menu bar and has no Dock icon. To reopen the settings, click its icon and choose **Settings…**, or launch the app again.
 
 ## Customization
 
 Click a zone on the trackpad drawing to choose its action. Your fingers are shown on it live.
 
-**Edges:** volume, brightness, skip forward / back in the video, or no action (*Aucune*).
+**Edges:** volume, brightness, skip forward / back in the video, or no action.
 
 **Corners:**
 
-| Action | Label in the app | Details |
-|---|---|---|
-| Media | *Lecture / pause*, *Piste suivante*, *Piste précédente*, *Couper le son* | Play / pause, next track, previous track, mute |
-| System | *Verrouiller l'écran*, *Capture d'écran* | Lock the screen, take a screenshot |
-| Open an app or a link | *Ouvrir une app…*, *Ouvrir un lien…* | For example `youtube.com` |
-| Keyboard shortcut | *Raccourci clavier…* | Recorded by pressing the keys |
-| Apple shortcut | *Raccourci Apple (Shortcuts)…* | By its exact name in the Shortcuts app |
-| Terminal command | *Commande Terminal…* | Run with `zsh`, for example `open ~/Downloads` |
+| Action | Details |
+|---|---|
+| Media | Play / pause, next track, previous track, mute |
+| System | Lock screen, screenshot |
+| Open an app or a link | For example `youtube.com` |
+| Keyboard shortcut | Recorded by pressing the keys |
+| Apple shortcut | By its exact name in the Shortcuts app |
+| Terminal command | Run with `zsh`, for example `open ~/Downloads` |
 
 **Options:**
 
-| Setting | Label in the app | Effect |
-|---|---|---|
-| Gestures on | *Gestes activés* | Turns all gestures on or off |
-| Sensitivity | *Sensibilité* | How far you slide for the same change |
-| Edge width | *Largeur des bords* | From 3 to 14 mm, drawn to scale |
-| Key to hold | *Touche à maintenir* | Gestures only work while fn, ⌃, ⌥ or ⌘ is held |
-| Ignore while typing | *Ignorer pendant la frappe* | Prevents accidental palm gestures (has no effect when a key to hold is set) |
-| On-screen indicator | *Afficher l'indicateur à l'écran* | Shows or hides the level bar |
-| Open at login | *Ouvrir au démarrage du Mac* | Starts the app when you log in |
+| Setting | Effect |
+|---|---|
+| Gestures on | Turns all gestures on or off |
+| Sensitivity | How far you slide for the same change |
+| Edge width | From 3 to 14 mm, drawn to scale |
+| Key to hold | Gestures only work while fn, ⌃, ⌥ or ⌘ is held |
+| Ignore while typing | Prevents accidental palm gestures (has no effect when a key to hold is set) |
+| Show on-screen indicator | Shows or hides the level bar |
+| Open at login | Starts the app when you log in |
+
+**Language:** the app is in English or French, following your Mac's language. To choose another one just for the app, go to **System Settings → General → Language & Region → Applications**.
 
 ## Permission and privacy
 
@@ -100,9 +100,9 @@ BetterTrackPad collects nothing and does not connect to the internet. Finger pos
 
 **Gestures trigger by accident.** Reduce the edge width or set a key to hold.
 
-**"Non réglable sur cet appareil" (not adjustable on this device).** Some audio outputs, such as HDMI, do not let macOS set their volume.
+**"Not adjustable on this device".** Some audio outputs, such as HDMI, do not let macOS set their volume.
 
-**Tapping a corner no longer clicks.** This is intended: with "Tap to click" on, a corner that has an action no longer clicks. Choose *Aucune* (None) to free it.
+**Tapping a corner no longer clicks.** This is intended: with "Tap to click" on, a corner that has an action no longer clicks. Choose **None** to free it.
 
 ## Limitations
 
@@ -110,13 +110,12 @@ BetterTrackPad collects nothing and does not connect to the internet. Finger pos
 - The app was tested on an Intel MacBook Pro running macOS 26. It is built for Apple Silicon too, but has not been tested there yet.
 - Magic Trackpad should work, but has not been tested. Magic Mouse is ignored.
 - The app uses private Apple frameworks (`MultitouchSupport` and `DisplayServices`): a macOS update may break it, and it cannot be distributed on the App Store.
-- The interface is in French only.
 
 ## Updating and uninstalling
 
 **Updating:** quit the app, then replace it in Applications with the one from the new .dmg. Your settings are kept, but macOS may ask for the Accessibility permission again.
 
-**Uninstalling:** turn off *Ouvrir au démarrage du Mac* (open at login), quit the app, move it to the Trash, then remove it from the Accessibility list. To erase your settings too:
+**Uninstalling:** turn off "Open at login", quit the app, move it to the Trash, then remove it from the Accessibility list. To erase your settings too:
 
 ```bash
 defaults delete local.bettertrackpad.app
@@ -145,9 +144,10 @@ cd BetterTrackPad
 | `Sources/System.swift` | Volume, brightness, keys and buttons |
 | `Sources/Config.swift` | Settings and how they are saved |
 | `Sources/SettingsView.swift`, `Sources/HUD.swift` | Interface |
+| `Sources/Language.swift` | Picks French or English for each text |
 | `Tests/main.swift` | Gesture engine tests using simulated fingers |
 
-The executable also accepts `--diagnostic`, which checks the trackpad, volume and brightness (the levels change briefly), and `--snapshot <folder>`, which regenerates the images on this page.
+The executable also accepts `--diagnostic`, which checks the trackpad, volume and brightness (the levels change briefly), and `--snapshot <folder>`, which regenerates the images on this page (add `-AppleLanguages "(en)"` or `"(fr)"` to pick the language).
 
 The app is signed locally (ad hoc). With `./build.sh --install`, the signature relies only on the app's identifier, so that the Accessibility permission survives rebuilds. The .dmg uses a stricter signature.
 

@@ -54,7 +54,7 @@ final class HUD {
         present(symbol, text, level)
     }
     /// Toujours affiché, même HUD désactivé : sinon le geste semble ne rien faire.
-    func needsAccessibility() { present("hand.raised.fill", "Autorise BetterTrackPad dans Accessibilité", nil) }
+    func needsAccessibility() { present("hand.raised.fill", L("Autorise BetterTrackPad dans Accessibilité", "Allow BetterTrackPad in Accessibility"), nil) }
 
     private func present(_ symbol: String, _ text: String, _ level: Double?) {
         model.symbol = symbol; model.text = text; model.level = level
