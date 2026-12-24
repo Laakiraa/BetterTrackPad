@@ -1,5 +1,7 @@
 # BetterTrackPad
 
+**Français** · [English](README.en.md)
+
 Contrôle le son, la luminosité et la vidéo de ton Mac en glissant un doigt sur les bords du trackpad. Les coins servent de boutons personnalisés.
 
 **[Télécharger BetterTrackPad.dmg](https://github.com/Laakiraa/BetterTrackPad/releases/latest/download/BetterTrackPad.dmg)** · macOS 14 ou plus récent · Intel et Apple Silicon · gratuit, licence MIT
@@ -68,6 +70,7 @@ Clique une zone du trackpad dessiné pour choisir son action. Tes doigts s'y aff
 
 | Réglage | Effet |
 |---|---|
+| Gestes activés | Active ou coupe tous les gestes |
 | Sensibilité | Distance à parcourir pour un même changement |
 | Largeur des bords | De 3 à 14 mm, affichée à l'échelle sur le dessin |
 | Touche à maintenir | Les gestes ne marchent que si fn, ⌃, ⌥ ou ⌘ est enfoncée |
