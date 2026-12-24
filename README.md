@@ -18,13 +18,23 @@ La sensibilité, la largeur des bords et une touche à maintenir (fn, ⌃, ⌥, 
 
 ## Installation
 
+### Avec le .dmg
+
+Télécharge [BetterTrackPad.dmg](https://github.com/Laakiraa/BetterTrackPad/releases/latest/download/BetterTrackPad.dmg), ouvre-le et fais glisser l'app dans Applications (macOS 14 ou plus récent, Intel ou Apple Silicon).
+
+L'app n'est pas notariée par Apple, donc macOS la bloque au premier lancement. Pour l'autoriser, va dans **Réglages Système → Confidentialité et sécurité**, puis clique **Ouvrir quand même**.
+
+### Depuis le code
+
 Il faut macOS 14 ou plus récent, et Xcode ou les Command Line Tools.
 
 ```bash
 ./build.sh --install
 ```
 
-Le script compile l'app, lance les tests et installe `BetterTrackPad.app` dans `/Applications`. Sans `--install`, l'app reste dans `build/`.
+Le script compile l'app, lance les tests et installe `BetterTrackPad.app` dans `/Applications`. Sans `--install`, l'app reste dans `build/`. Avec `--dmg`, il crée `build/BetterTrackPad.dmg`.
+
+### Autorisation
 
 Autorise ensuite BetterTrackPad dans **Réglages Système → Confidentialité et sécurité → Accessibilité**. Cette autorisation sert à la vidéo, à la lecture / pause, aux raccourcis clavier et au blocage des clics parasites. Le son et la luminosité fonctionnent sans elle.
 
